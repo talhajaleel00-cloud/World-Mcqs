@@ -1,0 +1,173 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>World Info MCQ Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🌍 World Info Quiz</h1>
+    <div id="question-container">
+      <p id="question">Loading question...</p>
+      <div id="options"></div>
+    </div>
+    <button id="next-btn">Next</button>
+    <p id="score"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.quiz-container {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  width: 400px;
+  text-align: center;
+}
+
+#question {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.option-btn {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border: 2px solid #3498db;
+  border-radius: 5px;
+  background: #ecf0f1;
+  transition: background 0.3s;
+}
+
+.option-btn:hover {
+  background-color: #d6eaf8;
+}
+
+#next-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#score {
+  margin-top: 15px;
+  font-weight: bold;
+}
+const questions = [
+  {
+    question: "Which country has the largest population in the world?",
+    options: ["India", "China", "USA", "Indonesia"],
+    answer: "India"
+  },
+  {
+    question: "What is the capital of Australia?",
+    options: ["Sydney", "Canberra", "Melbourne", "Perth"],
+    answer: "Canberra"
+  },
+  {
+    question: "Which country is known as the Land of the Rising Sun?",
+    options: ["South Korea", "Thailand", "Japan", "Vietnam"],
+    answer: "Japan"
+  },
+  {
+    question: "What is the longest river in the world?",
+    options: ["Amazon", "Yangtze", "Nile", "Mississippi"],
+    answer: "Nile"
+  },
+  {
+    question: "Which country has the most official languages?",
+    options: ["India", "Switzerland", "South Africa", "Canada"],
+    answer: "South Africa"
+  },
+  {
+    question: "Which city is known as the City of Canals?",
+    options: ["Venice", "Amsterdam", "Bangkok", "Bruges"],
+    answer: "Venice"
+  },
+  {
+    question: "Mount Everest is located between which two countries?",
+    options: ["China and India", "Nepal and India", "China and Nepal", "Bhutan and China"],
+    answer: "China and Nepal"
+  },
+  {
+    question: "Which is the smallest country in the world by area?",
+    options: ["Monaco", "San Marino", "Liechtenstein", "Vatican City"],
+    answer: "Vatican City"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("next-btn");
+const scoreEl = document.getElementById("score");
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  questionEl.textContent = q.question;
+  optionsEl.innerHTML = "";
+
+  q.options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.classList.add("option-btn");
+    btn.onclick = () => checkAnswer(option);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  const correct = questions[currentQuestion].answer;
+  const buttons = document.querySelectorAll(".option-btn");
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (btn.textContent === correct) {
+      btn.style.backgroundColor = "#2ecc71"; // Green
+    } else if (btn.textContent === selected) {
+      btn.style.backgroundColor = "#e74c3c"; // Red
+    }
+  });
+
+  if (selected === correct) score++;
+}
+
+nextBtn.onclick = () => {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showScore();
+  }
+};
+
+function showScore() {
+  questionEl.textContent = "Quiz Completed!";
+  optionsEl.innerHTML = "";
+  nextBtn.style.display = "none";
+  scoreEl.textContent = `Your score: ${score} / ${questions.length}`;
+}
+
+// Start quiz
+showQuestion();
